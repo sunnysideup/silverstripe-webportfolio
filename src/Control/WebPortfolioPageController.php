@@ -4,8 +4,6 @@ namespace Sunnysideup\WebPortfolio\Control;
 
 use PageController;
 
-use SilverStripe\Core\Convert;
-
 use SilverStripe\View\Requirements;
 use Sunnysideup\PrettyPhoto\PrettyPhoto;
 use Sunnysideup\WebPortfolio\Model\WebPortfolioItem;
@@ -35,13 +33,12 @@ class WebPortfolioPageController extends PageController
     protected function init()
     {
         parent::init();
-        Requirements::javascript(THIRDPARTY_DIR . '/jquery/jquery.js');
         if (class_exists(PrettyPhoto::class)) {
             PrettyPhoto::include_code();
         } else {
             user_error('It is recommended that you include the PrettyPhoto Module', E_USER_NOTICE);
         }
-        Requirements::javascript('webportfolio/javascript/webportfolio.js');
+        Requirements::javascript('sunnysideup/webportfolio: javascript/webportfolio.js');
         Requirements::themedCSS(WebPortfolioPage::class, 'webportfolio');
     }
 
@@ -56,7 +53,7 @@ class WebPortfolioPageController extends PageController
     public function show()
     {
         $this->hasFilter = true;
-        $code = Convert::raw2sql($this->request->param('ID'));
+        $code = $this->request->param('ID');
         if (is_numeric($code) && intval($code) > 0) {
             $this->currentCode = $code;
             $item = WebPortfolioItem::get()->byID(intval($code));
@@ -68,8 +65,8 @@ class WebPortfolioPageController extends PageController
         } elseif ($code) {
             $this->currentCode = $code;
             $obj = WebPortfolioWhatWeDidDescriptor::get()->filter(['Code' => $code])->first();
-            $this->Title .= ' - ' . $obj->Name;
             if ($obj) {
+                $this->Title .= ' - ' . $obj->Name;
                 $this->currentDescription = $obj->Description;
                 $components = $obj->getManyManyComponents(WebPortfolioItem::class);
                 if ($components && $components->count()) {

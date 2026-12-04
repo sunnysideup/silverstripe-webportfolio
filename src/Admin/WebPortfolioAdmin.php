@@ -9,7 +9,7 @@ use Sunnysideup\WebPortfolio\Model\WebPortfolioItem;
 use Sunnysideup\WebPortfolio\Model\WebPortfolioAgent;
 use Sunnysideup\WebPortfolio\Model\WebPortfolioWhatWeDidDescriptor;
 
-class TestMe extends ModelAdmin
+class WebPortfolioAdmin extends ModelAdmin
 {
     private static $managed_models = [
         WebPortfolioItem::class,

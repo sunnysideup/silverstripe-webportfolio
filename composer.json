@@ -22,7 +22,10 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^6.0"
+    "silverstripe/framework": "^6.0",
+    "silverstripe/cms": "^6.0",
+    "silverstripe/admin": "^3.0",
+    "silverstripe/assets": "^3.0"
   },
   "extra": {},
   "autoload": {

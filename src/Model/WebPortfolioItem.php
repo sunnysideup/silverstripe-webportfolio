@@ -7,7 +7,6 @@ use DataObjectOneFieldUpdateController;
 
 
 use SilverStripe\Assets\Image;
-use SilverStripe\Core\Convert;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\LiteralField;
 use SilverStripe\Forms\TextField;
@@ -151,7 +150,7 @@ class WebPortfolioItem extends DataObject
     {
         parent::onBeforeWrite();
         if (isset($_REQUEST['AddWhatWeDid'])) {
-            $name = Convert::raw2sql($_REQUEST['AddWhatWeDid']);
+            $name = $_REQUEST['AddWhatWeDid'];
             if ($name) {
                 $this->newWhatWeDid = WebPortfolioWhatWeDidDescriptor::get()
                     ->filter(['Name' => $name])->first();
