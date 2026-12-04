@@ -22,13 +22,15 @@
     }
   ],
   "require": {
-    "silverstripe/framework": "^4.0 || ^5.0",
-    "sunnysideup/prettyphoto": "dev-main"
+    "silverstripe/framework": "^6.0"
   },
   "extra": {},
   "autoload": {
     "psr-4": {
       "Sunnysideup\\WebPortfolio\\": "src/"
     }
+  },
+  "suggest": {
+    "sunnysideup/prettyphoto": "Removed by the Silverstripe 6 upgrade, not compatible yet (branch-not-compatible). Was dev-main in require. Fix it by hand, then run: composer require sunnysideup/prettyphoto:dev-main"
   }
 }
