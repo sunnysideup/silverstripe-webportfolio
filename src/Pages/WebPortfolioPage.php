@@ -13,7 +13,6 @@ use Page;
 
 
 
-use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\CheckboxSetField;
 use SilverStripe\Forms\LiteralField;
 use Sunnysideup\WebPortfolio\Model\WebPortfolioItem;
@@ -40,18 +39,24 @@ class WebPortfolioPage extends Page
         'WebPortfolioItems' => WebPortfolioItem::class,
     ];
 
+    private static array $scaffold_cms_fields_settings = [
+        'ignoreRelations' => [
+            'WebPortfolioItems',
+        ],
+    ];
+
     public function getCMSFields()
     {
         $fields = parent::getCMSFields();
         $itemOptionSet = WebPortfolioItem::get();
         $itemOptionSetMap = $itemOptionSet->count() ? $itemOptionSet->map('ID', 'Title')->toArray() : [];
+        $highlightsOnlyField = $fields->dataFieldByName('HighlightsOnly');
+        if ($highlightsOnlyField) {
+            $fields->addFieldToTab('Root.Portfolio', $highlightsOnlyField->setTitle('Highlights Only'));
+        }
         $fields->addFieldsToTab(
             'Root.Portfolio',
             [
-                CheckboxField::create(
-                    'HighlightsOnly',
-                    'Highlights Only'
-                ),
                 LiteralField::create('UpdatePortfolio', '<h3>Update Portfolio</h3>'),
                 LiteralField::create('EditPortfolio', '<p><a href="/admin/webportfolio" target="_blank">edit portfolio</a></p>'),
                 LiteralField::create('RefreshPortfolio', '<p><a href="' . $this->Link('json/?flush=json') . '" target="_blank">clear portfolio cache</a> (portfolio data is cached to increase loading speed)</p>'),
