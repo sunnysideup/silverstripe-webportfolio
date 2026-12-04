@@ -78,7 +78,7 @@ class WebPortfolioWhatWeDidDescriptor extends DataObject
             if ($dos->count()) {
                 $dosArray = ['' => '--- do not merge ---'];
                 $dosArray += $dos->map('ID', 'Name')->toArray();
-                $fields->addFieldToTab('Root.Merge', new DropdownField('MergeID', "Merge <i>{$this->Name}</i> into:", $dosArray));
+                $fields->addFieldToTab('Root.Merge', DropdownField::create('MergeID', "Merge <i>{$this->Name}</i> into:", $dosArray));
             }
         }
         $dos = WebPortfolioItem::get();
@@ -87,7 +87,7 @@ class WebPortfolioWhatWeDidDescriptor extends DataObject
             $fields->addFieldsToTab(
                 'Root.WebPortfolioItem',
                 [
-                    new CheckboxSetField(WebPortfolioItem::class, 'Carried out for', $dosArray),
+                    CheckboxSetField::create(WebPortfolioItem::class, 'Carried out for', $dosArray),
                 ]
             );
         }
@@ -99,12 +99,12 @@ class WebPortfolioWhatWeDidDescriptor extends DataObject
                 $sort = 'Description DESC',
                 $linkText = 'Edit Description'
             );
-            $fields->addFieldToTab('Root.Main', new LiteralField('EditDescription', $link), 'Description');
+            $fields->addFieldToTab('Root.Main', LiteralField::create('EditDescription', $link), 'Description');
         }
         return $fields;
     }
 
-    public function onAfterWrite()
+    protected function onAfterWrite()
     {
         parent::onAfterWrite();
         if ($this->mergeInto) {
@@ -117,7 +117,7 @@ class WebPortfolioWhatWeDidDescriptor extends DataObject
         $this->mergeInto = null;
     }
 
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         parent::onBeforeWrite();
         if (isset($_REQUEST['MergeID'])) {
