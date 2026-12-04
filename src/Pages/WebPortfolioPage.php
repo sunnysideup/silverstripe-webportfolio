@@ -28,7 +28,7 @@ class WebPortfolioPage extends Page
 {
     private static $table_name = 'WebPortfolioPage';
 
-    private static $icon = 'webportfolio/images/treeicons/WebPortfolioPage';
+    private static $cms_icon = 'webportfolio/images/treeicons/WebPortfolioPage';
 
     private static $db = [
         'HighlightsOnly' => 'Boolean',
