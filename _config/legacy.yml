@@ -1,7 +1,8 @@
 ---
 Name: webportfoliolegacy
 ---
-SilverStripe\ORM\DatabaseAdmin:
+
+SilverStripe\Dev\DbBuild:
   classname_value_remapping:
     WebPortfolioPage: Sunnysideup\WebPortfolio\Pages\WebPortfolioPage
     WebPortfolioItem: Sunnysideup\WebPortfolio\Model\WebPortfolioItem
