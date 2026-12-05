@@ -35,7 +35,6 @@ class WebPortfolioPageController extends PageController
     protected function init()
     {
         parent::init();
-        Requirements::javascript(THIRDPARTY_DIR . '/jquery/jquery.js');
         if (class_exists(PrettyPhoto::class)) {
             PrettyPhoto::include_code();
         } else {
