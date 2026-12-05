@@ -22,7 +22,7 @@
     }
   ],
   "require": {
-    "php": "^8.3",
+    "php": "^8.4",
     "silverstripe/framework": "^6",
     "sunnysideup/prettyphoto": "6.x-dev"
   },
