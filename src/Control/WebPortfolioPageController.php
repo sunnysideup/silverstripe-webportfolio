@@ -32,7 +32,7 @@ class WebPortfolioPageController extends PageController
         'show',
     ];
 
-    public function init()
+    protected function init()
     {
         parent::init();
         Requirements::javascript(THIRDPARTY_DIR . '/jquery/jquery.js');

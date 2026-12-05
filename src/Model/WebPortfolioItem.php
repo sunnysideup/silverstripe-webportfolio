@@ -94,8 +94,8 @@ class WebPortfolioItem extends DataObject
             $fields->addFieldsToTab(
                 'Root.WhatWeDid',
                 [
-                    new CheckboxSetField('WhatWeDid', 'Select work done', $dosArray),
-                    new TextField('AddWhatWeDid', 'Add a job'),
+                    CheckboxSetField::create('WhatWeDid', 'Select work done', $dosArray),
+                    TextField::create('AddWhatWeDid', 'Add a job'),
                 ]
             );
         }
@@ -109,7 +109,7 @@ class WebPortfolioItem extends DataObject
                     $sort = '"' . $editableField . '" DESC',
                     $linkText = $editableField
                 );
-                $fields->addFieldToTab('Root.QuickEdits', new LiteralField('QuickEdit' . $editableField, '<h2>' . $link . '</h2>'));
+                $fields->addFieldToTab('Root.QuickEdits', LiteralField::create('QuickEdit' . $editableField, '<h2>' . $link . '</h2>'));
             }
         }
         return $fields;
@@ -134,7 +134,7 @@ class WebPortfolioItem extends DataObject
         return str_replace($searchArray, $replaceArray, $this->WebAddress);
     }
 
-    public function onAfterWrite()
+    protected function onAfterWrite()
     {
         parent::onAfterWrite();
         if ($this->newWhatWeDid) {
@@ -147,7 +147,7 @@ class WebPortfolioItem extends DataObject
         $this->newWhatWeDid = null;
     }
 
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         parent::onBeforeWrite();
         if (isset($_REQUEST['AddWhatWeDid'])) {
@@ -156,7 +156,7 @@ class WebPortfolioItem extends DataObject
                 $this->newWhatWeDid = WebPortfolioWhatWeDidDescriptor::get()
                     ->filter(['Name' => $name])->first();
                 if (! $this->newWhatWeDid) {
-                    $this->newWhatWeDid = new WebPortfolioWhatWeDidDescriptor();
+                    $this->newWhatWeDid = WebPortfolioWhatWeDidDescriptor::create();
                     $this->newWhatWeDid->Name = $name;
                     $this->newWhatWeDid->write();
                     //TO DO - does not work!!!
